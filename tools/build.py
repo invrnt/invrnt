@@ -356,11 +356,11 @@ def count_engine():
 def count(theme,mobile=False):
     w,h=(640,1120) if mobile else (1200,790)
     m=36 if mobile else 64
-    out=section_top(w,mobile,"01","COUNT","PRODUCT CONCEPT · IN DEVELOPMENT")
+    out=section_top(w,mobile,"01","COUNT","PRIVATE BETA · REQUEST ACCESS ↗")
     if mobile:
         out+=text(m,140,"Finance, in your",49,"ink",500,spacing=-2)
         out+=text(m,199,"own words.",49,"ink",500,spacing=-2)
-        out+=label(m,242,"IN DEVELOPMENT",size=16)
+        out+=label(m,242,"PRIVATE BETA · REQUEST ACCESS ↗","glow",size=16)
         ox,oy=36,286
     else:
         out+=text(m,155,"Finance, in your own words.",59,"ink",500,spacing=-2.7)
@@ -397,8 +397,8 @@ def count(theme,mobile=False):
         out+=label(m,770,"SAY IT NATURALLY.",size=13)+label(w-m,770,"KEEP EVERY DETAIL.",anchor="end",size=13)
     r,rcss=rail(h,mobile,socket_top=True,socket_bottom=True)
     out=r+out
-    return svg("count",theme,w,h,"Count. Finance, in your own words. Product concept, in development.",
-               "An illustrated voice note lends Kevin US$5,000 from a Bancolombia Pod at 12% interest. Count asks whether the rate is effective annual or monthly. Annual is selected. A bank decrease and an equal receivable are recorded; the twelve-month dial represents time-aware accounting. This is a product concept, not a live app.",out,COUNT_CSS+rcss)
+    return svg("count",theme,w,h,"Count. Finance, in your own words. In private beta.",
+               "An illustrated voice note lends Kevin US$5,000 from a Bancolombia Pod at 12% interest. Count asks whether the rate is effective annual or monthly. Annual is selected. A bank decrease and an equal receivable are recorded; the twelve-month dial represents time-aware accounting. This is an illustration, not a screenshot of the app.",out,COUNT_CSS+rcss)
 
 
 # Five layers of Count, each shown as the interface it produces. 536 × 100 each.
@@ -515,18 +515,14 @@ def architecture(theme,mobile=False):
 
 PRODUCT_CSS='''
 .voice{animation:voice 3s ease-in-out infinite}
-.talk{opacity:0;animation:talk 12s ease-out infinite}
 .write{stroke-dasharray:1 1;stroke-dashoffset:1;animation:write 12s ease-in-out infinite}
 .cite{opacity:0;animation:cite 12s ease-in-out infinite}
 .link{stroke-dasharray:1 1;stroke-dashoffset:1;animation:link 12s ease-in-out infinite}
-.seal{stroke-dasharray:1 1;stroke-dashoffset:1;animation:seal 12s ease-in-out infinite}
 @keyframes voice{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
-@keyframes talk{0%{opacity:0;transform:translateY(10px)}5%,90%{opacity:1;transform:translateY(0)}97%,100%{opacity:0}}
 @keyframes write{0%,6%{stroke-dashoffset:1}18%,90%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}
 @keyframes cite{0%,40%{opacity:0}46%,90%{opacity:1}97%,100%{opacity:0}}
 @keyframes link{0%,44%{stroke-dashoffset:1}58%,90%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}
-@keyframes seal{0%,74%{stroke-dashoffset:1}80%,92%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}
-@media(prefers-reduced-motion:reduce){.write,.link,.seal{stroke-dashoffset:0}.talk,.cite{opacity:1}}
+@media(prefers-reduced-motion:reduce){.write,.link{stroke-dashoffset:0}.cite{opacity:1}}
 '''
 
 
@@ -575,39 +571,6 @@ def classmate_art():
     return out
 
 
-def bubble(x,y,w,h,who,bars,counselor,delay):
-    out=rect(x,y,w,h,16,"faint" if counselor else "paper","gold" if counselor else "line")
-    out+=label(x+18,y+26,who,"glow" if counselor else "muted",size=9)
-    for i,frac in enumerate(bars):
-        out+=line(x+18,y+46+i*14,x+18+(w-36)*frac,y+46+i*14,"line" if not counselor else "gold",3,'stroke-linecap="round"')
-    return group(out,cls="talk",extra=f'style="animation-delay:{delay:.2f}s;transform-box:fill-box"')
-
-
-def orientador_art():
-    # The conversation stays abstract: the point is to listen, not to read. The note assembles beside it.
-    out=bubble(0,10,236,78,"STUDENT",[1,.7],False,0)
-    out+=bubble(64,104,236,64,"COUNSELOR",[.8],True,.9)
-    out+=bubble(0,184,236,92,"STUDENT",[1,.9,.55],False,1.8)
-    out+=bubble(64,292,236,64,"COUNSELOR",[.6],True,2.7)
-    out+=circle(8,392,4,"glow","none",extra='class="pulse"')+waveform(26,392,90,16,6)
-    out+=label(128,397,"LISTENING",size=10)
-    out+=rect(330,0,290,410,16,"paper","line")
-    out+=text(354,44,"Session note",20,"ink",500)
-    out+=rect(354,60,172,24,12,"faint","gold")+label(440,76,"DRAFT · FOR REVIEW","glow",anchor="middle",size=9)
-    fields=[("REASON FOR VISIT",120,[.9,.6]),("OBSERVATIONS",192,[1,.85,.7]),("AGREEMENTS",278,[.95,.5])]
-    delay=1.2
-    for name,y,bars in fields:
-        out+=label(354,y,name,size=9)
-        for i,frac in enumerate(bars):
-            out+=write(354,y+22+i*16,354+236*frac,delay,width=2.4)
-            delay+=.45
-    out+=rect(354,356,20,20,5,"none","gold")
-    out+=path("M358 366l4 4l8 -9",stroke="glow",width=2.2,extra='pathLength="1" class="seal" stroke-linecap="round" stroke-linejoin="round"')
-    out+=text(384,372,"Reviewed by the counselor",15,"muted")
-    out+=path("M300 230C318 230 312 206 328 206",stroke="gold",width=1.4,extra='stroke-dasharray="2 4"')
-    return out
-
-
 # Bento's own window: where the rows from GitHub's table come to rest, each in its own tile.
 WINDOW_W,WINDOW_H=576,292
 TILE_W,TILE_H,TILE_GAP=164,86,16
@@ -625,7 +588,7 @@ def bento_window(names,delays):
     out+=text(90,30,"Bento",17,"ink",500)
     out+=rect(WINDOW_W-176,11,156,26,13,"faint","gold")
     out+=path(f"M{WINDOW_W-160} 23v-3a4 4 0 0 1 8 0v3",stroke="glow",width=1.4)+rect(WINDOW_W-162,22,12,9,2,"glow","none")
-    out+=label(WINDOW_W-142,29,"ON THIS DEVICE","glow",size=9)
+    out+=label(WINDOW_W-142,29,"ENCRYPTED HERE","glow",size=9)
     out+=line(0,46,WINDOW_W,46,"line")
     for i,(name,delay) in enumerate(zip(names,delays)):
         cx,cy=tile_centre(i)
@@ -634,7 +597,7 @@ def bento_window(names,delays):
         tile+=path(f"M{x+16} {y+22}h12l4 4h16v18h-32Z","gold","none")
         tile+=text(x+16,y+68,name,15,"ink",500)
         out+=group(tile,cls="settle",extra=f'style="animation-delay:{delay:.2f}s"')
-    out+=label(22,WINDOW_H-18,"0 BYTES UPLOADED · YOUR FILES STAY HERE",size=9)
+    out+=label(22,WINDOW_H-18,"ENCRYPTED ON YOUR DEVICE · NO BENTO SERVERS",size=9)
     return out
 
 
@@ -653,12 +616,12 @@ def bento(theme,mobile=False):
     n=NATIVE[theme]
     w,h=(640,1300) if mobile else (1200,860)
     m=36 if mobile else 64
-    out=section_top(w,mobile,"04","BENTO","")
+    out=section_top(w,mobile,"03","BENTO","LIVE · FREE AND OPEN SOURCE")
     out+=text(m,149 if mobile else 197,"Yours to keep.",55 if mobile else 57,"ink",500,spacing=-2.7)
-    for i,value in enumerate(["A local-first home","for your files."]):
+    for i,value in enumerate(["A private cloud, kept","in your own Telegram."]):
         out+=text(m,(209 if mobile else 255)+i*37,value,29 if mobile else 26,"muted")
-    out+=label(m,296 if mobile else 368,"VIEW THE SOURCE ↗","glow",size=17 if mobile else 13)
-    # GitHub's own file table, then the files leave it for Bento, on your own device.
+    out+=label(m,296 if mobile else 368,"GET BENTO ↗","glow",size=17 if mobile else 13)
+    # GitHub's own file table, then the files leave it for Bento, encrypted before they go.
     k=w/(308 if mobile else 846)
     list_x,list_y=(m,340) if mobile else (560,96)
     list_w=round((w-m-list_x)/k)
@@ -679,20 +642,18 @@ def bento(theme,mobile=False):
     # While the rows are away, the table says where they went, in GitHub's own voice.
     mid=49+rows*37/2
     empty=(t_native(list_w/2,mid-4,"Nothing to see here.",16,n["fg"],600,"middle")
-           +t_native(list_w/2,mid+20,fit("These files live in Bento, on your device.",14,list_w-32),14,n["muted"],anchor="middle"))
+           +t_native(list_w/2,mid+20,fit("These files live in Bento now, encrypted.",14,list_w-32),14,n["muted"],anchor="middle"))
     peeled+=group(empty,cls="empty")
     out+=group(frame+peeled,f"translate({list_x} {list_y}) scale({k:.5f})")
     r,rcss=rail(h,mobile)
     return svg("bento",theme,w,h,"Bento. Yours to keep.",
-               "Bento. A local-first home for your files. What looks like GitHub's own file list for the Bento repository comes apart: each row lifts away and comes to rest in its own tile inside the Bento window, on this device. Nothing is uploaded. Your files remain on your own device by default.",
+               "Bento. A private cloud for your photos and files, kept in your own Telegram. What looks like GitHub's own file list for the Bento repository comes apart: each row lifts away and comes to rest in its own tile inside the Bento window. Files are encrypted on your device before they leave it, and there are no Bento servers.",
                r+out,BENTO_CSS+rcss,native=True)
 
 
 PRODUCTS={
     "classmate":("02","CLASSMATE STUDIO","Room to think.",["Course materials, recordings and AI.","One shared context."],classmate_art,
                  "Classmate Studio. Course materials, recordings and AI in one academic workspace. A lecture recording, the syllabus and the week's slides sit beside one answer. As the answer is written, each claim is cited back to the source it came from."),
-    "orientador":("03","ORIENTADOR","Time to listen.",["AI-assisted documentation", "for school counselors."],orientador_art,
-                  "Orientador. AI-assisted documentation for school counselors. The conversation between a student and a counselor is shown only as its rhythm, never its words. Beside it a session note assembles, marked as a draft for professional review, and the counselor signs it off."),
 }
 
 
@@ -704,7 +665,7 @@ def product(name,theme,mobile=False):
     out+=text(m,149 if mobile else 197,headline,55 if mobile else 57,"ink",500,spacing=-2.7)
     for i,value in enumerate(body):
         out+=text(m,(209 if mobile else 255)+i*37,value,29 if mobile else 26,"muted")
-    cta={"classmate":"EXPLORE CLASSMATE ↗","orientador":"EXPLORE ORIENTADOR ↗"}[name]
+    cta={"classmate":"EXPLORE CLASSMATE ↗"}[name]
     out+=label(m,296 if mobile else 368,cta,"glow",size=17 if mobile else 13)
     placement="translate(25 305) scale(.96)" if mobile else "translate(558 101) scale(.99)"
     out+=group(draw(),placement)
@@ -754,7 +715,7 @@ def abundance(theme,x0,y0,cols,pitch,size):
 def ambition(theme,mobile=False):
     w,h=(640,860) if mobile else (1200,875)
     m=36 if mobile else 64
-    out=section_top(w,mobile,"05","AMBITION","CAPABILITY → PROSPERITY")
+    out=section_top(w,mobile,"04","AMBITION","CAPABILITY → PROSPERITY")
     if mobile:
         out+=text(m,150,"Make room for",59,"ink",500,spacing=-2.6)
         out+=text(m,219,"bigger ambitions.",59,"ink",500,spacing=-2.6)
@@ -871,7 +832,7 @@ def key(name,mobile=False):
 
 
 SCENES={"hero":hero,"count":count,"architecture":architecture,
-        **{name:(lambda t,m,n=name:product(n,t,m)) for name in ["classmate","orientador"]},
+        **{name:(lambda t,m,n=name:product(n,t,m)) for name in ["classmate"]},
         "bento":bento,"ambition":ambition,"contact":contact}
 
 
@@ -912,10 +873,9 @@ AI engineer and product builder in Medellín, Colombia.
 
 I build powerful systems that ask less of the people using them. Push capability inward. Make the experience simpler. Keep the underlying detail available to inspect.
 
-- **Count**, in development. A personal finance system designed to turn everyday messages into precise records. In the illustrated example, a US$5,000 loan comes from a Bancolombia Pod. Count clarifies whether 12% is an effective annual or monthly rate before recording the bank decrease and the equal receivable.
+- [Count](https://juancamilo.me/en/projects/count/), in private beta. A personal finance system designed to turn everyday messages into precise records. In the illustrated example, a US$5,000 loan comes from a Bancolombia Pod. Count clarifies whether 12% is an effective annual or monthly rate before recording the bank decrease and the equal receivable. [Request access](https://juancamilo.me/en/projects/count/).
 - [Classmate Studio](https://classmate.studio). Course materials, recordings and AI in one academic workspace.
-- [Orientador](https://orientador.co). AI-assisted documentation for school counselors, with professional review.
-- [Bento](https://github.com/invrnt/bento). A local-first home for your files.
+- [Bento](https://bentocloud.app/en/). A private cloud for your photos and files, encrypted in your own Telegram. Free and open source, for desktop and Android ([source](https://github.com/invrnt/bento)).
 
 I want AI to make economically valuable work dramatically cheaper, so people across every industry can attempt more. As we move toward ASI, I want to help turn that capability into broadly shared abundance.
 
@@ -926,12 +886,14 @@ What should become simpler? [Let's build it](mailto:juan@juancamilo.me).
 </details>"""
 
 
+BETA="https://juancamilo.me/en/projects/count/"
+
+
 def readme():
     surface=[picture("hero",f"What looks like GitHub's own contribution graph splits open. Beneath the surface: Juan Camilo Grisales, AI engineer and product builder in Medellín, Colombia. More possible. Less in the way. Powerful systems, simple experiences."),
-             picture("count","Count. Finance, in your own words. Product concept, in development. A voice note becomes a precise, balanced financial record. When a rate is ambiguous, Count asks a clear question.")]
+             picture("count","Count. Finance, in your own words. In private beta: request access. A voice note becomes a precise, balanced financial record. When a rate is ambiguous, Count asks a clear question.","https://juancamilo.me/en/projects/count/")]
     work=[picture("classmate","Classmate Studio. Room to think. Course materials, recordings and AI in one shared context. Explore Classmate.","https://classmate.studio"),
-          picture("orientador","Orientador. Time to listen. AI-assisted documentation for school counselors, with professional review. Explore Orientador.","https://orientador.co"),
-          picture("bento","Bento. Yours to keep. A local-first home for your files. View the source.","https://github.com/invrnt/bento"),
+          picture("bento","Bento. Yours to keep. A private cloud, kept in your own Telegram. Free and open source. Get Bento.","https://bentocloud.app/en/"),
           picture("ambition","Make room for bigger ambitions. I want AI to make economically valuable work cheaper and help every industry attempt more. Toward ASI, toward broadly shared abundance."),
           picture("contact","What should become simpler? Let's build it. Contact Juan Camilo Grisales."),
           "".join(neutral(f"key-{name}",f"{title}: {caption}","33.333%",href) for name,title,caption,href in KEYS)]
@@ -939,7 +901,7 @@ def readme():
            "<p>\n"+"\n".join(surface)+"\n</p>",
            "<details>\n<summary>"+neutral("port","Open the machine: how Count is built, and the control in 3D")+"</summary>",
            "<p>\n"+picture("architecture","Inside Count. Simple is engineered: intent, clarification, exact double-entry records, time-aware calculations, and an inspectable result.")+"\n</p>",
-           "Count is in development. The animation illustrates the intended experience. Its design combines account-specific Pods, double-entry accounting and time-aware calculations. Ambiguity becomes a clear question. The detail stays available.",
+           f"Count is in private beta; [request access]({BETA}). The animation illustrates the experience. Its design combines account-specific Pods, double-entry accounting and time-aware calculations. Ambiguity becomes a clear question. The detail stays available.",
            "The one control that everything resolves to. Drag to turn it.",
            "```stl\n"+control_stl_ascii()+"```",
            "</details>",

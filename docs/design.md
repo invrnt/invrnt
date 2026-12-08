@@ -20,7 +20,7 @@ python3 tools/build.py
 python3 tools/validate.py
 ```
 
-The builder uses only Python's standard library and never touches the network. It reads `tools/data/github.json`, a snapshot written by `tools/fetch.py`, and writes `README.md`, 32 animated scenes, 32 corresponding stills, 8 theme-neutral controls and the STL study. Rebuilding produces byte-identical output.
+The builder uses only Python's standard library and never touches the network. It reads `tools/data/github.json`, a snapshot written by `tools/fetch.py`, and writes `README.md`, 28 animated scenes, 28 corresponding stills, 8 theme-neutral controls and the STL study. Rebuilding produces byte-identical output.
 
 `.github/workflows/refresh.yml` refreshes the snapshot daily and commits only when something changed. It uses a `PROFILE_TOKEN` secret if one exists and falls back to the workflow token. It can also be started by hand from the Actions tab.
 
@@ -44,8 +44,7 @@ Manrope (`docs/Manrope-OFL.txt`) sets the profile's own voice. Mona Sans (`docs/
 | Port | Detail stays available | A porcelain button on the signal line. It is the `summary` of a native `details`. |
 | Architecture | Simple is engineered | One real sentence through five layers, each shown as its interface: entities, a clarifying question, a balanced entry, monthly accrual, the record. Layers light in turn. Plus the control in GitHub's inline 3D viewer. |
 | Classmate | Different materials share one context | Audio, PDF and slides beside one answer; as it is written, citations wire each claim to its source. 12 s. |
-| Orientador | Documentation leaves room to listen | The conversation appears only as rhythm, never words. A session note assembles as a draft and the counselor signs it off. 12 s. |
-| Bento | Your files stay yours | GitHub's file table for Bento drains row by row; each file lands in its own tile in Bento's window, on this device, and the table says where they went. 12 s. |
+| Bento | Your files stay yours | GitHub's file table for Bento drains row by row; each file lands in its own tile in Bento's window, encrypted before it leaves the device, and the table says where they went. 12 s. |
 | Ambition | Productivity enables larger projects | A contribution graph for whole industries, seven rows like seven days. The cost of trying falls and the columns bloom in turn. 24 s. |
 | Contact and keys | Return to one simple control | The signal turns and ends in the control. Three porcelain keys are real links. |
 

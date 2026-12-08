@@ -32,7 +32,7 @@ class Readme(HTMLParser):
 
 
 files=sorted((ROOT/"assets").glob("*.svg"))
-check(len(files)==72,f"Expected 32 animated scenes, 32 stills and 8 controls, found {len(files)}")
+check(len(files)==64,f"Expected 28 animated scenes, 28 stills and 8 controls, found {len(files)}")
 for file in files:
     raw=file.read_text()
     doc=ET.fromstring(raw)

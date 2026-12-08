@@ -25,18 +25,14 @@ svg{font-family:Manrope,Arial,sans-serif;text-rendering:geometricPrecision}
 @keyframes flow{to{stroke-dashoffset:-248}}
 
 .voice{animation:voice 3s ease-in-out infinite}
-.talk{opacity:0;animation:talk 12s ease-out infinite}
 .write{stroke-dasharray:1 1;stroke-dashoffset:1;animation:write 12s ease-in-out infinite}
 .cite{opacity:0;animation:cite 12s ease-in-out infinite}
 .link{stroke-dasharray:1 1;stroke-dashoffset:1;animation:link 12s ease-in-out infinite}
-.seal{stroke-dasharray:1 1;stroke-dashoffset:1;animation:seal 12s ease-in-out infinite}
 @keyframes voice{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
-@keyframes talk{0%{opacity:0;transform:translateY(10px)}5%,90%{opacity:1;transform:translateY(0)}97%,100%{opacity:0}}
 @keyframes write{0%,6%{stroke-dashoffset:1}18%,90%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}
 @keyframes cite{0%,40%{opacity:0}46%,90%{opacity:1}97%,100%{opacity:0}}
 @keyframes link{0%,44%{stroke-dashoffset:1}58%,90%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}
-@keyframes seal{0%,74%{stroke-dashoffset:1}80%,92%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}
-@media(prefers-reduced-motion:reduce){.write,.link,.seal{stroke-dashoffset:0}.talk,.cite{opacity:1}}
+@media(prefers-reduced-motion:reduce){.write,.link{stroke-dashoffset:0}.cite{opacity:1}}
 @keyframes rail-780{from{stroke-dashoffset:70}to{stroke-dashoffset:-780}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.motion-only{display:none!important}.still-only{display:inline!important}}
 </style>
